@@ -37,15 +37,3 @@ export const setStorageAccessToken = (token: string) => {
 };
 
 export const removeStorageTokens = () => Cookies.remove('accessToken');
-
-// RecloudID specific token storage
-export const getStorageRecloudIDAccessToken = () => Cookies.get('recloudIDAccessToken') || null;
-export const setStorageRecloudIDAccessToken = (token: string) => {
-  Cookies.set('recloudIDAccessToken', token, {
-    path: '/',
-    sameSite: 'lax',
-    expires: 1,
-  });
-};
-
-export const removeStorageRecloudIDAccessToken = () => Cookies.remove('recloudIDAccessToken');

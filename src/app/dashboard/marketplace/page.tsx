@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { MarketplacePage } from '@/views/marketplace';
 
 export const metadata: Metadata = {
-  title: 'Маркетплейс',
+  title: 'Модули',
 };
 
 const Page = async () => {

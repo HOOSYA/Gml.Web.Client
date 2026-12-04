@@ -1,10 +1,7 @@
 import { getApiBaseUrl } from './plugins';
 
 import { ResponseBaseEntity } from '@/shared/api/schemas';
-import {
-  getStorageAccessToken,
-  getStorageRecloudIDAccessToken,
-} from '@/shared/services/AuthTokenService';
+import { getStorageAccessToken } from '@/shared/services/AuthTokenService';
 
 // Response type for plugin script
 export type PluginScriptResponse = ResponseBaseEntity & {
@@ -45,16 +42,12 @@ export class PluginRegistry {
       //   throw new Error('Access token is not available');
       // }
 
-      // Get the RecloudID token
-      const recloudIdToken = getStorageRecloudIDAccessToken();
-
       // Make the API request to the specified endpoint
       const response = await fetch(`${gmlBackendUrl}/api/v1/plugins/script/${place}`, {
         method: 'GET',
         headers: {
           Accept: 'application/json',
           Authorization: `Bearer ${accessToken}`,
-          ...(recloudIdToken ? { 'recloud-id-token': recloudIdToken } : {}),
         },
         signal: controller.signal,
       });
@@ -111,16 +104,12 @@ export class PluginRegistry {
         throw new Error('Access token is not available');
       }
 
-      // Get the RecloudID token
-      const recloudIdToken = getStorageRecloudIDAccessToken();
-
       // Make the API request to the specified endpoint
       const response = await fetch(`${gmlBackendUrl}/api/v1/plugins/${pluginId}/script`, {
         method: 'GET',
         headers: {
           Accept: 'application/json',
           Authorization: `Bearer ${accessToken}`,
-          ...(recloudIdToken ? { 'recloud-id-token': recloudIdToken } : {}),
         },
         signal: controller.signal,
       });

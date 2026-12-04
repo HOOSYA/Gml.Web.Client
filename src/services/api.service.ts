@@ -4,7 +4,6 @@ import { toast } from 'sonner';
 import {
   getStorageAccessToken,
   removeStorageProfile,
-  removeStorageRecloudIDAccessToken,
   removeStorageTokens,
 } from '@/shared/services';
 import { authService } from '@/shared/services';
@@ -133,7 +132,6 @@ $api.interceptors.response.use(
         // Refresh failed → clear auth and propagate 401
         removeStorageProfile();
         removeStorageTokens();
-        removeStorageRecloudIDAccessToken();
       }
     }
 

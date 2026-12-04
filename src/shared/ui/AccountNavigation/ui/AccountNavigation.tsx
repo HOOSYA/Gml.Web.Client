@@ -14,7 +14,6 @@ import {
 import {
   getStorageProfile,
   removeStorageProfile,
-  removeStorageRecloudIDAccessToken,
   removeStorageTokens,
 } from '@/shared/services';
 import { AUTH_PAGES } from '@/shared/routes';

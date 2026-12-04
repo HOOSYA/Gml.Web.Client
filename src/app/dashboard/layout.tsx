@@ -18,8 +18,6 @@ import { DesktopNavigation } from '@/shared/ui/DesktopNavigation';
 import { MobileNavigation } from '@/shared/ui/MobileNavigation';
 import { AccountNavigation } from '@/shared/ui/AccountNavigation';
 import { DASHBOARD_PAGES } from '@/shared/routes';
-import { DonationPro } from '@/shared/ui/DonationPro';
-import { Badge } from '@/shared/ui/badge';
 import { TMenuItem } from '@/shared/types';
 import logo from '@/assets/logos/logo.svg';
 
@@ -32,14 +30,7 @@ const menu: TMenuItem[] = [
   {
     icon: <ShoppingCartIcon size={16} />,
     path: DASHBOARD_PAGES.MARKETPLACE,
-    text: (
-      <>
-        Маркетплейс
-        <Badge className="ml-1" variant="secondary">
-          beta
-        </Badge>
-      </>
-    ),
+    text: 'Модули',
   },
   {
     icon: <ArrowUpDownIcon size={16} />,
@@ -76,9 +67,6 @@ export default function Page({ children }: React.PropsWithChildren) {
             </Link>
           </div>
           <DesktopNavigation menu={menu} />
-          <div className={classes.aside__pro}>
-            <DonationPro />
-          </div>
         </div>
       </aside>
       <div className={classes.content}>

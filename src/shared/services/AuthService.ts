@@ -7,7 +7,6 @@ import {
   TPostSignUpResponse,
 } from '@/shared/api/contracts';
 import {
-  removeStorageRecloudIDAccessToken,
   removeStorageTokens,
   setStorageAccessToken,
   setStorageProfile,
@@ -70,7 +69,6 @@ class AuthService {
     } catch (_) {
     } finally {
       removeStorageTokens();
-      removeStorageRecloudIDAccessToken();
     }
   }
 }
