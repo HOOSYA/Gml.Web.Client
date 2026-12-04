@@ -11,6 +11,24 @@ export type Plugin = {
   name: string;
   description?: string;
   projectLink?: string;
+  imageUrl?: string;
+  isFree?: boolean;
+  price?: number;
+  categories?: { id: string; name: string }[];
+};
+
+export const fetchCatalog = async (): Promise<Plugin[]> => {
+  const { data } = await $api.get<ResponseBaseEntity & { data: Plugin[] }>('/plugins/catalog');
+
+  return data.data;
+};
+
+export const installPlugin = async (id: string): Promise<void> => {
+  await $api.post('/plugins/install', { id });
+};
+
+export const removeFromCatalog = async (id: string): Promise<void> => {
+  await $api.delete(`/plugins/catalog/${id}`);
 };
 
 export const fetchInstalledPlugins = async (): Promise<Plugin[]> => {
