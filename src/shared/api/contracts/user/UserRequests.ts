@@ -1,4 +1,4 @@
-import { PlayerBaseEntity, UserBaseEntity } from '@/shared/api/contracts';
+import { PlayerBaseEntity, PlayerGroupEntity, UserBaseEntity } from '@/shared/api/contracts';
 import { ResponseBaseEntity } from '@/shared/api/schemas';
 
 // Регистрация
@@ -35,8 +35,29 @@ export type TGetPlayersRequest = {
   findHwid?: string;
   onlyBlocked?: boolean;
   onlyDeviceBlocked?: boolean;
-  sortBy?: 0 | 1 | 2;
+  sortBy?: TPlayersSortBy;
   sortDesc?: boolean;
+  findLocalIp?: string;
+  authFrom?: string;
+  authTo?: string;
+  onlyMultiAccounts?: boolean;
+  onlyLauncherStarted?: boolean;
+  withoutHwid?: boolean;
+};
+
+// 0 имя, 1 авторизации, 2 окончание сессии, 3 последний вход, 4 учётки на железе
+export type TPlayersSortBy = 0 | 1 | 2 | 3 | 4;
+
+export type TPlayerGroupsBy = 'hwid' | 'ip' | 'localIp';
+export type TGetPlayerGroupsRequest = {
+  by: TPlayerGroupsBy;
+  take: number;
+  offset: number;
+  minAccounts?: number;
+  find?: string;
+};
+export type TGetPlayerGroupsResponse = ResponseBaseEntity & {
+  data: PlayerGroupEntity[];
 };
 export type TGetPlayersResponse = ResponseBaseEntity & {
   data: PlayerBaseEntity[];

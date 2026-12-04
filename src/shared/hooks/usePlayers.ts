@@ -1,10 +1,15 @@
-import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import { playersService } from '@/shared/services/PlayersService';
 import { modsKeys } from '@/shared/hooks/useMods';
 import { isAxiosError } from '@/shared/lib/isAxiosError/isAxiosError';
-import { TPostBanPlayersRequest, TPostRemovePlayersRequest } from '@/shared/api/contracts';
+import {
+  TGetPlayerGroupsRequest,
+  TGetPlayersRequest,
+  TPostBanPlayersRequest,
+  TPostRemovePlayersRequest,
+} from '@/shared/api/contracts';
 
 export const playersKeys = {
   all: ['players'] as const,
@@ -14,20 +19,31 @@ export const playersKeys = {
   removePlayer: () => [...modsKeys.all, 'pardonPlayer'] as const,
 };
 
-export type PlayersFilters = {
-  take?: number;
-  findName?: string;
-  findUuid?: string;
-  findIp?: string;
-  findHwid?: string;
-  onlyBlocked?: boolean;
-  onlyDeviceBlocked?: boolean;
-  sortBy?: 0 | 1 | 2;
-  sortDesc?: boolean;
-};
+export type PlayersFilters = Partial<Omit<TGetPlayersRequest, 'offset'>>;
+
+export const usePlayer = (uuid: string, enabled: boolean) =>
+  useQuery({
+    queryKey: [...playersKeys.all, 'card', uuid],
+    queryFn: () => playersService.getPlayers({ take: 1, offset: 0, findUuid: uuid }),
+    select: (data) => data.data.find((player) => player.uuid === uuid),
+    enabled,
+  });
+
+export const usePlayerGroups = (params: Omit<TGetPlayerGroupsRequest, 'offset'>) =>
+  useInfiniteQuery({
+    queryKey: [...playersKeys.all, 'groups', params],
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) => playersService.getPlayerGroups({ ...params, offset: pageParam }),
+    select: (data) => data.pages.flatMap((page) => page.data),
+    getNextPageParam: (lastPage, allPages) => {
+      if (lastPage.data.length < params.take) return undefined;
+      return allPages.length * params.take;
+    },
+  });
 
 export const usePlayers = (filters: string | PlayersFilters) => {
-  const normalized: PlayersFilters = typeof filters === 'string' ? { findName: filters } : filters || {};
+  const normalized: PlayersFilters =
+    typeof filters === 'string' ? { findName: filters } : filters || {};
   const take = normalized.take ?? 20;
 
   return useInfiniteQuery({
@@ -70,7 +86,8 @@ export const useBanPlayerHardware = () => {
 
   return useMutation({
     mutationKey: playersKeys.banPlayer(),
-    mutationFn: (data: TPostBanPlayersRequest) => playersService.banPlayer(data, { deviceBlock: true }),
+    mutationFn: (data: TPostBanPlayersRequest) =>
+      playersService.banPlayer(data, { deviceBlock: true }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: playersKeys.all });
       toast.success('Успешно', {
@@ -124,7 +141,8 @@ export const usePardonPlayerHardware = () => {
 
   return useMutation({
     mutationKey: playersKeys.pardonPlayer(),
-    mutationFn: (data: TPostBanPlayersRequest) => playersService.pardonPlayer(data, { deviceUnblock: true }),
+    mutationFn: (data: TPostBanPlayersRequest) =>
+      playersService.pardonPlayer(data, { deviceUnblock: true }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: playersKeys.all });
       toast.success('Успешно', {
