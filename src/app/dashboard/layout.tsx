@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import {
+  ActivityIcon,
+  ArchiveIcon,
   ArrowUpDownIcon,
+  DatabaseIcon,
+  ScrollTextIcon,
   BlocksIcon,
   PieChartIcon,
   SettingsIcon,
@@ -46,6 +50,26 @@ const menu: TMenuItem[] = [
     icon: <PieChartIcon size={16} />,
     path: DASHBOARD_PAGES.SENTRY,
     text: 'Ошибки',
+  },
+  {
+    icon: <DatabaseIcon size={16} />,
+    path: DASHBOARD_PAGES.DATABASE,
+    text: 'База данных',
+  },
+  {
+    icon: <ArchiveIcon size={16} />,
+    path: DASHBOARD_PAGES.BACKUPS,
+    text: 'Резервные копии',
+  },
+  {
+    icon: <ActivityIcon size={16} />,
+    path: DASHBOARD_PAGES.HEALTH,
+    text: 'Состояние',
+  },
+  {
+    icon: <ScrollTextIcon size={16} />,
+    path: DASHBOARD_PAGES.AUDIT,
+    text: 'Журнал',
   },
   {
     icon: <SettingsIcon size={16} />,

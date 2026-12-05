@@ -16,4 +16,8 @@ export const DASHBOARD_PAGES = {
   MARKETPLACE: '/dashboard/marketplace',
   SENTRY: '/dashboard/sentry',
   PLAYERS: '/dashboard/players',
+  DATABASE: '/dashboard/database',
+  BACKUPS: '/dashboard/backups',
+  HEALTH: '/dashboard/health',
+  AUDIT: '/dashboard/audit',
 };
