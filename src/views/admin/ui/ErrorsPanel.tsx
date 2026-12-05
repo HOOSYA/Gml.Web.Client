@@ -56,7 +56,7 @@ const DETAILS: Record<string, string> = {
   'launcher.uptime_s': 'Лаунчер работал, с',
 };
 
-const Marks = ({ diagnosis, source }: { diagnosis: TDiagnosis; source?: string }) => (
+export const Marks = ({ diagnosis, source }: { diagnosis: TDiagnosis; source?: string }) => (
   <span className="flex flex-wrap items-center gap-2">
     <Badge className={SEVERITY[diagnosis.severity].className}>
       {SEVERITY[diagnosis.severity].label}
@@ -66,7 +66,7 @@ const Marks = ({ diagnosis, source }: { diagnosis: TDiagnosis; source?: string }
   </span>
 );
 
-const Explanation = ({ diagnosis }: { diagnosis: TDiagnosis }) => (
+export const Explanation = ({ diagnosis }: { diagnosis: TDiagnosis }) => (
   <div className="flex flex-col gap-1 text-sm">
     <p>{diagnosis.explanation}</p>
     <p>
@@ -89,7 +89,7 @@ const Fact = ({ name, value }: { name: string; value?: React.ReactNode }) =>
     </div>
   ) : null;
 
-const Report = ({ report }: { report: TErrorEvent }) => (
+export const Report = ({ report }: { report: TErrorEvent }) => (
   <details className="rounded-md border p-3 text-sm">
     <summary className="cursor-pointer">
       {formatDate(report.date)} · {report.details.player ?? report.players[0]?.name ?? '—'} ·{' '}
@@ -103,10 +103,20 @@ const Report = ({ report }: { report: TErrorEvent }) => (
       <Fact name=".NET" value={report.runtime} />
       <Fact name="Версия лаунчера" value={report.release} />
       <Fact name="Доступно памяти, ГБ" value={report.memoryGb} />
-      {Object.entries(report.details).map(([name, value]) => (
-        <Fact key={name} name={DETAILS[name] ?? name} value={value} />
-      ))}
+      {Object.entries(report.details)
+        .filter(([name]) => name !== 'log.tail' && name !== '_watch')
+        .map(([name, value]) => (
+          <Fact key={name} name={DETAILS[name] ?? name} value={value} />
+        ))}
     </dl>
+    {report.details['log.tail'] && (
+      <details className="mt-2">
+        <summary className="cursor-pointer">Лог игры перед ошибкой</summary>
+        <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-all rounded-md bg-muted p-3 text-xs">
+          {report.details['log.tail']}
+        </pre>
+      </details>
+    )}
     {report.players.map((player) => (
       <p key={player.name} className="mt-2 break-all">
         <b>{player.name}</b> (найден по: {player.matchedBy}
@@ -246,8 +256,9 @@ export function ErrorsPanel() {
             </p>
             <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
               <span>
-                раз: {group.count} · компьютеров: {group.devices} · последний{' '}
-                {formatDate(group.lastSeen)}
+                отчётов: {group.count}
+                {group.repeats > 0 && ` (+${group.repeats} повторов)`} · компьютеров:{' '}
+                {group.devices} · последний {formatDate(group.lastSeen)}
               </span>
               <Button size="sm" variant="outline" onClick={() => setOpened(group.key)}>
                 Кто и на чём

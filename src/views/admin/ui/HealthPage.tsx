@@ -35,9 +35,9 @@ function Alerts() {
       <CardHeader>
         <CardTitle>Оповещения</CardTitle>
         <CardDescription>
-          Сообщение приходит, когда что-то стало плохо или снова в норме: диск, память, копии, всплеск
-          ошибок, новые группы мультиаккаунтов. Данные игроков не отправляются. Если весь сервер
-          выключен, сообщить он не сможет.
+          Сообщение приходит, когда что-то стало плохо или снова в норме: диск, память, копии,
+          всплеск ошибок, новые группы мультиаккаунтов. Данные игроков не отправляются. Если весь
+          сервер выключен, сообщить он не сможет.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex max-w-xl flex-col gap-3">
@@ -97,7 +97,11 @@ function Alerts() {
         </label>
         <div className="flex flex-wrap gap-2">
           <Button onClick={() => save.mutate(settings)}>Сохранить</Button>
-          <Button variant="outline" disabled={test.isPending} onClick={() => test.mutate(undefined)}>
+          <Button
+            variant="outline"
+            disabled={test.isPending}
+            onClick={() => test.mutate(undefined)}
+          >
             Отправить проверочное
           </Button>
         </div>
@@ -132,7 +136,9 @@ export const HealthPage = () => {
                   <CardTitle className="text-lg">{check.value}</CardTitle>
                 </CardHeader>
                 {check.advice && (
-                  <CardContent className="text-sm text-muted-foreground">{check.advice}</CardContent>
+                  <CardContent className="text-sm text-muted-foreground">
+                    {check.advice}
+                  </CardContent>
                 )}
               </Card>
             ))}

@@ -31,7 +31,11 @@ export type TErrorGroup = {
   devices: number;
   firstSeen: string;
   lastSeen: string;
+  repeats: number;
 };
+
+export type TWatchEntry = { value: string; until: string };
+export type TReportLimits = { maxReports: number; days: number };
 
 export type TRelatedPlayer = {
   name: string;
@@ -58,6 +62,14 @@ export type TErrorEvent = {
 };
 
 export type TErrorDetails = { group: TErrorGroup; stackTrace: string; events: TErrorEvent[] };
+
+export type TWatchedReport = {
+  event: TErrorEvent;
+  type: string | null;
+  message: string | null;
+  stackTrace: string;
+  diagnosis: TDiagnosis;
+};
 
 export type TServerEvent = {
   date: string;
@@ -200,6 +212,13 @@ export const adminService = {
   error: (key: string, days: number) => get<TErrorDetails>(`/errors/${key}`, { days }),
   serverEvents: () => get<TServerEvent[]>('/errors/events', { take: 200 }),
   removeError: (key: string, days: number) => remove(`/errors/${key}`, { days }),
+
+  reportLimits: () => get<TReportLimits>('/report-limits'),
+  saveReportLimits: (limits: TReportLimits) => put<TReportLimits>('/report-limits', limits),
+  watchList: () => get<TWatchEntry[]>('/watch'),
+  watch: (value: string, hours: number) => post<TWatchEntry[]>('/watch', { value, hours }),
+  unwatch: (value: string) => remove('/watch', { value }),
+  watchReports: (value: string) => get<TWatchedReport[]>('/watch/reports', { value }),
 
   audit: (params: object) => get<{ total: number; items: TAuditItem[] }>('/audit', params),
 

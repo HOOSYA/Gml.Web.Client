@@ -124,8 +124,8 @@ function Cleanup() {
             </CardTitle>
             <CardDescription>
               Не тронем: заблокированных {preview.data.skippedBanned}, из белых списков{' '}
-              {preview.data.skippedWhitelisted}, с запущенным лаунчером{' '}
-              {preview.data.skippedOnline}.
+              {preview.data.skippedWhitelisted}, с запущенным лаунчером {preview.data.skippedOnline}
+              .
               {preview.data.matched > preview.data.players.length &&
                 ` Показаны первые ${preview.data.players.length}.`}
             </CardDescription>

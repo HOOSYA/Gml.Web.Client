@@ -1,7 +1,7 @@
 'use client';
 
 import { useSentryStats, useSentrySummary } from '@/shared/hooks';
-import { ErrorsPanel, ServerEvents } from '@/views/admin';
+import { ErrorsPanel, ServerEvents, WatchPanel } from '@/views/admin';
 import { DASHBOARD_PAGES } from '@/shared/routes';
 import { Breadcrumbs } from '@/shared/ui/Breadcrumbs';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
@@ -23,12 +23,16 @@ export const SentryPage = () => {
       <Tabs defaultValue="diagnosis">
         <TabsList className="w-fit">
           <TabsTrigger value="diagnosis">Разбор</TabsTrigger>
+          <TabsTrigger value="watch">Наблюдение</TabsTrigger>
           <TabsTrigger value="server">События сервера</TabsTrigger>
           <TabsTrigger value="stats">Статистика</TabsTrigger>
           <TabsTrigger value="details">Аналитика</TabsTrigger>
         </TabsList>
         <TabsContent value="diagnosis">
           <ErrorsPanel />
+        </TabsContent>
+        <TabsContent value="watch">
+          <WatchPanel />
         </TabsContent>
         <TabsContent value="server">
           <ServerEvents />
