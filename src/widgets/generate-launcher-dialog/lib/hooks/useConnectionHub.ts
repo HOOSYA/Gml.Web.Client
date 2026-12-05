@@ -21,6 +21,7 @@ export const useConnectionHub = () => {
 
   const [isDownload, setIsDownload] = useState(false);
   const [isBuilding, setIsBuilding] = useState(false);
+  const [buildRun, setBuildRun] = useState({ platforms: [] as string[], startedAt: 0 });
 
   const handleDownloadEnded = () => {
     setIsDownload(false);
@@ -90,6 +91,8 @@ export const useConnectionHub = () => {
       isBuilding,
       setIsBuilding,
       logs: logsBuilding,
+      run: buildRun,
+      setRun: setBuildRun,
       setLogs: setLogsBuilding,
     },
   };

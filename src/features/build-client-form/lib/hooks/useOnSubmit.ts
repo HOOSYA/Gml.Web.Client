@@ -16,6 +16,7 @@ export const useOnSubmit = ({ connectionHub, state, version }: UseOnSubmitBuildP
     data: ClientBuildFormSchemaType,
   ) => {
     try {
+      state.setRun({ platforms: data.operatingSystem, startedAt: Date.now() });
       state.setIsBuilding(() => true);
       connectionHub?.invoke('Compile', version, data.operatingSystem).then(() => {});
     } catch (error: unknown) {

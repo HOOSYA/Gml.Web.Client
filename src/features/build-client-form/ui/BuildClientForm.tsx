@@ -7,6 +7,8 @@ import { Check, ChevronsUpDown } from 'lucide-react';
 import { ClientBuildFormSchemaType, ClientBuildSchema } from '../lib/static';
 import { useOnSubmit } from '../lib/hooks/useOnSubmit';
 
+import { BuildProgress } from './BuildProgress';
+
 import { useConnectionHub } from '@/widgets/generate-launcher-dialog';
 import { useLauncherGithubVersions, useLauncherPlatforms } from '@/shared/hooks';
 import { cn } from '@/shared/lib/utils';
@@ -181,11 +183,18 @@ export function BuildClientForm({
           </div>
         </form>
       </Form>
+      {isBuilding && (
+        <BuildProgress
+          logs={logs}
+          platforms={state.run.platforms}
+          startedAt={state.run.startedAt}
+        />
+      )}
       {isBuilding && logs && (
         <Textarea
           ref={textareaRef}
           value={logs.join('\n')}
-          className={cn('h-64 max-h-64 font-sans', ubuntuMono.variable)}
+          className={cn('h-48 max-h-48 font-sans', ubuntuMono.variable)}
           readOnly
         />
       )}
